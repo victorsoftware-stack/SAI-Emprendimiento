@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fcf9f5;
+  --foreground: #0f172a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.dark body {
+  background: #0b1324;
+  color: #f1f5f9;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+.sai-emp-hero {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(77, 161, 214, 0.16), transparent 44%),
+    radial-gradient(circle at 86% 16%, rgba(242, 107, 68, 0.14), transparent 42%),
+    #fcf9f5;
+}
+
+html.dark .sai-emp-hero {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(77, 161, 214, 0.16), transparent 44%),
+    radial-gradient(circle at 86% 16%, rgba(242, 107, 68, 0.14), transparent 42%),
+    #0b1324;
 }
