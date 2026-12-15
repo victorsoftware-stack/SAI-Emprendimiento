@@ -3,31 +3,154 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fcf9f5;
-  --foreground: #0f172a;
+  --background: #ffffff;
+  --foreground: #1e293b;
+  --surface: #f8fafc;
+  --border: #e2e8f0;
+  --primary: #f26b44;
+  --primary-hover: #dc552e;
+  --primary-soft: #fff4f0;
+  --sai-pink: #b84a7c;
+  --sai-blue: #4da1d6;
+  --sai-yellow: #f3c84b;
 }
 
-html.dark body {
-  background: #0b1324;
-  color: #f1f5f9;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.sai-emp-hero {
-  background:
-    radial-gradient(circle at 15% 18%, rgba(77, 161, 214, 0.16), transparent 44%),
-    radial-gradient(circle at 86% 16%, rgba(242, 107, 68, 0.14), transparent 42%),
-    #fcf9f5;
+.sai-hero-bg {
+  background: radial-gradient(circle at 12% 18%, #e4f2fc 0%, transparent 45%),
+    radial-gradient(circle at 88% 22%, #fde8f0 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, #fef7df 0%, transparent 52%),
+    #ffffff;
 }
 
-html.dark .sai-emp-hero {
-  background:
-    radial-gradient(circle at 15% 18%, rgba(77, 161, 214, 0.16), transparent 44%),
-    radial-gradient(circle at 86% 16%, rgba(242, 107, 68, 0.14), transparent 42%),
+.sai-featured-bar {
+  background: linear-gradient(90deg, #4da1d6 0%, #e87a90 50%, #f26b44 100%);
+}
+
+.sai-gradient-text {
+  background: linear-gradient(90deg, #f26b44 0%, #b84a7c 55%, #4da1d6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* === Modo Oscuro: Azul Medianoche Institucional (Fundación SAI) === */
+html.dark body {
+  background-color: #0b1324;
+  color: #f1f5f9;
+}
+
+html.dark .sai-hero-bg {
+  background: radial-gradient(circle at 15% 18%, rgba(77, 161, 214, 0.25) 0%, transparent 46%),
+    radial-gradient(circle at 86% 24%, rgba(242, 107, 68, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 50% 88%, rgba(184, 74, 124, 0.12) 0%, transparent 52%),
     #0b1324;
+}
+
+html.dark .sai-gradient-text {
+  background: linear-gradient(90deg, #ff8562 0%, #e47eb0 55%, #6ec0f0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90 {
+  background-color: #131f38 !important;
+}
+
+html.dark .bg-slate-50 {
+  background-color: #0b1324 !important;
+}
+
+html.dark .bg-slate-100 {
+  background-color: #1a2947 !important;
+}
+
+html.dark .bg-\[\#fff7ed\],
+html.dark .bg-\[\#fff7ed\]\/60,
+html.dark .bg-\[\#fff7ed\]\/40 {
+  background-color: rgba(242, 107, 68, 0.14) !important;
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .border-slate-100 {
+  border-color: #233354 !important;
+}
+
+html.dark .border-orange-200 {
+  border-color: rgba(242, 107, 68, 0.35) !important;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0f192d !important;
+  color: #f1f5f9 !important;
+  border-color: #233354 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.sai-ally-badge {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+html.dark .sai-ally-badge {
+  background-color: rgba(77, 161, 214, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(77, 161, 214, 0.4);
 }

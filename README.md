@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SAI Emprendimiento — Fundación SAI
 
-## Getting Started
+Plataforma web de la **Fundación SAI** (Servicio · Aprendizaje · Innovación) diseñada para ayudar a jóvenes y emprendedores en Colombia a convertir ideas en negocios sostenibles, conectada con el ecosistema **SAI Empleo**, **Educación SAI** y **Fundación SAI**.
 
-First, run the development server:
+## Funcionalidades principales
+
+- **Explorador de Convocatorias y Capital Semilla**: búsqueda inteligente con ideas populares en Colombia, filtro por los 32 departamentos y modalidad *100% Virtual Nacional*, etapa del proyecto, rango de financiación y opciones **sin capital inicial**, con cálculo de afinidad (`%`).
+- **Copiloto Emprendedor IA (`/api/ai-mentor`)**: estructura ideas en lenguaje natural en un **Lean Canvas de 9 bloques**, estima inversión y precios en COP, sugiere 3 pasos de validación para la primera semana y recomienda convocatorias afines (compatible con `GEMINI_API_KEY` y con motor inteligente local de respaldo).
+- **Estudio Emprendedor (`/emprendedor/mi-proyecto`)**:
+  - Constructor de perfil del proyecto y Lean Canvas con barra de completitud (`0% - 100%`).
+  - **Simulador Financiero en COP**: margen unitario, punto de equilibrio mensual, utilidad neta, tiempo de recuperación y 3 escenarios comparativos.
+  - **Ruta Legal y Formalización en Colombia**: checklist interactivo (validación sin riesgo, precios, marca/WhatsApp, RUT DIAN, Ley 1780 y Fondo Emprender).
+  - **Plan Ejecutivo Imprimible / PDF** (`/emprendedor/plan-imprimible`) y respaldo JSON.
+- **Postulaciones, Guardados, Guías y Portales Multi-Rol**:
+  - Seguimiento de postulaciones, sesiones Pitch y mensajería (`/emprendedor/postulaciones`).
+  - Guías prácticas y diagnóstico de madurez emprendedora (`/guias`).
+  - Panel de **Aliados / Incubadoras** (`/aliado`, publicación de convocatorias, evaluación de proyectos y directorio).
+  - Panel de **Administración Fundación SAI** (`/admin`).
+  - Interfaz bilingüe **ES / EN** y modo oscuro **Azul Medianoche Institucional**.
+
+## Desarrollo local y pruebas
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Pruebas y verificación:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm test
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Variables de entorno opcionales
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `GEMINI_API_KEY`: habilita el modo Gemini Flash-Lite en `/api/ai-mentor` (si no se define, usa el analizador local estructurado).
+- `NEXT_PUBLIC_SITE_URL`: URL pública del portal.
+- `NEXT_PUBLIC_SAI_WEB_URL`, `NEXT_PUBLIC_SAI_EMPLEO_URL`, `NEXT_PUBLIC_SAI_EDUCACION_URL`: enlaces entre portales del ecosistema SAI.

@@ -1,33 +1,52 @@
 import type { Metadata } from "next";
-import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
+import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://sai-emprendimiento.vercel.app";
 
 export const metadata: Metadata = {
-  title: "Emprendimiento SAI | Capital Semilla y Ruta Emprendedora",
+  metadataBase: new URL(siteUrl),
+  title: "SAI Emprendimiento | Fundación SAI — Emprende en Colombia",
   description:
-    "Convocatorias de capital semilla, mentorías juveniles y simulador de modelo de negocio de la Fundación SAI en Colombia.",
+    "Plataforma de la Fundación SAI para convertir ideas en negocios sostenibles: Copiloto IA, Lean Canvas, simulador financiero en COP, ruta legal colombiana y convocatorias de capital semilla.",
+  openGraph: {
+    type: "website",
+    locale: "es_CO",
+    siteName: "SAI Emprendimiento · Fundación SAI",
+    title: "SAI Emprendimiento | Fundación SAI — Emprende en Colombia",
+    description:
+      "Crea tu Lean Canvas, calcula tu punto de equilibrio en pesos colombianos y postula a Fondo Emprender, mentorías gratuitas y capital semilla en Colombia.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SAI Emprendimiento | Fundación SAI — Emprende en Colombia",
+    description:
+      "Herramientas gratuitas con IA, simulador financiero, formalización y convocatorias de capital semilla en Colombia.",
+  },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${jakarta.variable} ${outfit.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -36,7 +55,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-white text-slate-900">
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }

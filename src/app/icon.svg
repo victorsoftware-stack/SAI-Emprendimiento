@@ -1,21 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="empGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4da1d6" />
-      <stop offset="100%" stop-color="#f26b44" />
+    <linearGradient id="saiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f26b44" />
+      <stop offset="55%" stop-color="#b84a7c" />
+      <stop offset="100%" stop-color="#4da1d6" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#empGrad)" />
+  <rect width="64" height="64" rx="16" fill="url(#saiGrad)" />
   <text
     x="50%"
     y="54%"
     text-anchor="middle"
     dominant-baseline="middle"
     fill="#ffffff"
-    font-family="system-ui, -apple-system, sans-serif"
-    font-size="22"
+    font-family="system-ui, -apple-system, Segoe UI, sans-serif"
+    font-size="30"
     font-weight="800"
+    letter-spacing="-1"
   >
-    EMP
+    SAI
   </text>
 </svg>
